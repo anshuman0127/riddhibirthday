@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Riddhi 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4);
+      text-align: center;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 350px;
+      width: 90%;
+      animation: fadeIn 1s ease-in-out;
+    }
+    h1 { font-size: 22px; }
+    p { font-size: 15px; }
+    button {
+      margin: 10px 5px;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 10px;
+      background: #ff6b81;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      animation: float 5s linear infinite;
+    }
+    @keyframes float {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card" id="content">
+  <h1>🎉 Happy Birthday Riddhi 🎉</h1>
+  <p>On 1st March, the world became brighter because you were born 💖</p>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<audio id="bgMusic" loop>
+  <!-- Replace this link with any birthday song mp3 link -->
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const pages = [
+    `
+      <h1>📸 Beautiful Memories</h1>
+      <p>💕</p>
+      <img src="riddhi1.jpg">
+      <button onclick="prevPage()">Previous</button>
+      <button onclick="nextPage()">Next</button>
+    `,
+    `
+      <h1>✨ More Smiles</h1>
+      <p>Another cute memory 🥰</p>
+      <img src="riddhi2.jpg">
+      <button onclick="prevPage()">Previous</button>
+      <button onclick="nextPage()">Next</button>
+    `,
+    `
+      <h1>💌 Special Message</h1>
+      <p>May your life be filled with happiness, success, love and endless smiles. You deserve the best today and always 💕</p>
+      <button onclick="prevPage()">Previous</button>
+      <button onclick="nextPage()">Next</button>
+    `,
+    `
+      <h1>❤️ With Love</h1>
+      <p>This surprise is made especially for you.</p>
+      <h2>— From Anshuman</h2>
+      <button onclick="prevPage()">Previous</button>
+    `
+  ];
+
+  let currentPage = -1;
+
+  function nextPage() {
+    if (currentPage < pages.length - 1) {
+      currentPage++;
+      document.getElementById("content").innerHTML = pages[currentPage];
+    }
+  }
+
+  function prevPage() {
+    if (currentPage > -1) {
+      currentPage--;
+      if (currentPage === -1) {
+        document.getElementById("content").innerHTML = `
+          <h1>🎉 Happy Birthday Riddhi 🎉</h1>
+          <p>On 1st March, the world became brighter because you were born 💖</p>
+          <button onclick="nextPage()">Next</button>
+        `;
+      } else {
+        document.getElementById("content").innerHTML = pages[currentPage];
+      }
+    }
+  }
+
+  // Auto play music after first tap (mobile restriction workaround)
+  document.body.addEventListener('click', function() {
+    document.getElementById('bgMusic').play();
+  }, { once: true });
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '❤';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+    heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+    document.getElementById('hearts').appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 5000);
+  }
+  setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
